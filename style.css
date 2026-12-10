@@ -244,14 +244,25 @@ width:8px;
   right:22%;
 }
 .art-label {
-position:absolute;
-  bottom:17%;
-  right:18%;
-  white-space:nowrap;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:1px;
-  color:var(--muted);
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--muted);
 }
 .art-label b {
 color:var(--accent);

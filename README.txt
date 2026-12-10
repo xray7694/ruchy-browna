@@ -100,3 +100,10 @@ ZMIANY W TEJ WERSJI
 - Tabela lepkości zawiera co 10°C dane od 0 do 90°C, nadal interpolowane.
 - Ćwiczenie pokazuje dwa punkty pomiarowe i błędy względem D teoretycznego.
 - Quiz ma 10 pytań, w tym dwa dodatkowe zadania rachunkowe/porównawcze.
+
+POPRAWKA WYŚWIETLANIA
+Przesunięto dekoracyjny podpis „CHAOS W MIKROSKALI” w głąb ilustracji,
+aby nie był ucinany przez zaokrąglony obszar graficzny.
+
+Poprawka widoku: podpis CHAOS W MIKROSKALI wyśrodkowany w ilustracji,
+zabezpieczony przed przycięciem, z nową wersją adresu CSS dla GitHub Pages.
