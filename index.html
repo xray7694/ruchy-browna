@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pl">
+ <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta content="Interaktywne laboratorium ruchów Browna – symulacja, wykres, doświadczenia i quiz dla uczniów liceum." name="description">
+  <title>
+   Ruchy Browna — Laboratorium cząstek
+  </title>
+  <link href="style.css" rel="stylesheet">
+  <script defer src="script.js">
+  </script>
+ </head>
+ <body>
+  <a class="skip-link" href="#tresc">
+   Przejdź do treści
+  </a>
+  <header class="topbar">
+   <div class="container topbar-inner">
+    <a class="brand" href="#start">
+     <span class="brand-mark">
+      ✳
+     </span>
+     <span>
+      MIKRO<span class="brand-accent">LAB</span>
+     </span>
+    </a>
+    <nav aria-label="Nawigacja główna" id="nav">
+     <a href="#laboratorium">
+      Laboratorium
+     </a>
+     <a href="#jak-to-dziala">
+      Wyjaśnienie
+     </a>
+     <a href="#doswiadczenia">
+      Doświadczenia
+     </a>
+     <a href="#quiz">
+      Quiz
+     </a>
+     <a href="#zrodla">
+      Źródła
+     </a>
+    </nav>
+    <button aria-label="Zmień motyw" class="icon-btn" id="themeBtn" title="Zmień motyw" type="button">
+     ☼
+    </button>
+    <button aria-expanded="false" aria-label="Otwórz menu" class="icon-btn menu-btn" id="menuBtn" type="button">
+     ☰
+    </button>
+   </div>
+  </header>
+  <main id="tresc" tabindex="-1">
+   <section class="hero container" id="start">
+    <div class="hero-copy">
+     <div class="eyebrow">
+      <span class="live-dot">
+      </span>
+      FIZYKA • WIRTUALNE LABORATORIUM
+     </div>
+     <h1>
+      Małe cząstki.
+      <br>
+      <em>
+       Nieprzewidywalny ruch.
+      </em>
+     </h1>
+     <p>
+      Dlaczego pyłek w wodzie nieustannie zmienia kierunek? Zajrzyj do mikroskopu, zmieniaj warunki doświadczenia i odkryj
+      <strong>
+       ruchy Browna
+      </strong>.
+     </p>
+     <div class="hero-actions">
+      <a class="btn primary" href="#laboratorium">
+       Uruchom symulację
+       <span>
+        ↗
+       </span>
+      </a>
+      <a class="btn secondary" href="#jak-to-dziala">
+       Poznaj zjawisko
+      </a>
+     </div>
+     <div class="hero-notes">
+      <span>
+       ◉ Interaktywna symulacja
+      </span>
+      <span>
+       ◉ Poziom: 2 klasa liceum
+      </span>
+     </div>
+    </div>
+    <div aria-hidden="true" class="hero-art">
+     <div class="orbit orbit-a">
+     </div>
+     <div class="orbit orbit-b">
+     </div>
+     <div class="hero-core">
+     </div>
+     <span class="satellite s1">
+     </span>
+     <span class="satellite s2">
+     </span>
+     <span class="satellite s3">
+     </span>
+     <span class="satellite s4">
+     </span>
+     <span class="art-label">
+      CHAOS W MIKROSKALI
+      <b>
+       ↗
+      </b>
+     </span>
+    </div>
+   </section>
+   <section class="section lab-section" id="laboratorium">
+    <div class="container">
+     <div class="section-heading">
+      <div>
+       <div class="eyebrow">
+        01 / EKSPERYMENTUJ
+       </div>
+       <h2>
+        Wirtualne laboratorium
+       </h2>
+       <p>
+        Obserwuj losowy ruch cząstki zawieszonej w cieczy. Zmieniaj warunki i porównuj wyniki.
+       </p>
+      </div>
+      <div class="heading-chip">
+       ● SYMULACJA 2D
+      </div>
+     </div>
+     <div class="lab-layout">
+      <div class="lab-main">
+       <div class="panel microscope-panel">
+        <div class="panel-top">
+         <div class="panel-title">
+          <span class="mini-icon">
+           ◎
+          </span>
+          Widok mikroskopu
+         </div>
+         <div class="status" id="status">
+          <span class="live-dot">
+          </span>
+          TRWA
+         </div>
+        </div>
+        <div class="canvas-wrap">
+         <canvas aria-label="Symulacja ruchu cząstki Browna na tle drobnych cząsteczek cieczy" id="simulation">
+         </canvas>
+         <span class="canvas-corner top-left">
+          POWIĘKSZENIE: MODEL 2D
+         </span>
+         <span class="canvas-corner bottom-left">
+          ◌ małe cząsteczki   ● obserwowany pyłek
+         </span>
+        </div>
+        <p aria-atomic="true" aria-live="polite" class="sr-only" id="simulationDescription">
+         Symulacja przygotowana do uruchomienia.
+        </p>
+        <div class="toolbar">
+         <button class="btn control-btn" id="pauseBtn" type="button">
+          Ⅱ Pauza
+         </button>
+         <button class="btn control-btn" id="resetBtn" type="button">
+          ↺ Od początku
+         </button>
+         <button class="btn control-btn" id="clearBtn" type="button">
+          ⌫ Wyczyść ślad
+         </button>
+         <button class="btn control-btn" id="csvBtn" type="button">
+          ↓ Pobierz CSV
+         </button>
+         <label class="toggle">
+          <input checked id="trailToggle" type="checkbox">
+          Ślad ruchu
+         </label>
+         <label class="toggle">
+          <input checked id="moleculeToggle" type="checkbox">
+          Cząsteczki cieczy
+         </label>
+        </div>
+       </div>
+       <div class="stats">
+        <div class="stat panel">
+         <span>
+          Czas symulacji
+         </span>
+         <strong id="timeOut">
+          0,0
+          <small>
+           s
+          </small>
+         </strong>
+         <small>
+          Od ostatniego resetu
+         </small>
+        </div>
+        <div class="stat panel">
+         <span>
+          Przesunięcie cząstki
+         </span>
+         <strong id="distanceOut">
+          0,00
+          <small>
+           μm
+          </small>
+         </strong>
+         <small>
+          Od punktu startu
+         </small>
+        </div>
+        <div class="stat panel">
+         <span>
+          Współczynnik dyfuzji
+         </span>
+         <strong id="diffusionOut">
+          0,21
+          <small>
+           μm²/s
+          </small>
+         </strong>
+         <small>
+          Wartość teoretyczna
+         </small>
+        </div>
+       </div>
+       <div class="panel graph-panel">
+        <div class="panel-top">
+         <div class="panel-title">
+          <span class="mini-icon">
+           ⌁
+          </span>
+          Jak rośnie rozrzut położenia?
+         </div>
+         <span class="graph-legend">
+          <span class="legend-item">
+           <i class="legend-model">
+           </i>
+           Model
+          </span>
+          <span class="legend-item">
+           <i class="legend-measured">
+           </i>
+           Pomiar
+          </span>
+         </span>
+        </div>
+        <p>
+         Średnie kwadratowe przesunięcie (MSD) wielu cząstek w czasie. Więcej szczegółów pod wykresem.
+        </p>
+        <div class="graph-wrap">
+         <canvas aria-label="Wykres teoretycznego i zmierzonego średniego kwadratowego przesunięcia w czasie" id="graph">
+         </canvas>
+        </div>
+        <div class="formula-note">
+         <strong>
+          W 2 wymiarach: ⟨r²⟩ = 4Dt
+         </strong>
+         <span>
+          Im większy współczynnik dyfuzji D, tym szybciej rośnie rozrzut położeń cząstek.
+         </span>
+        </div>
+        <p class="graph-explanation">
+         W dwóch wymiarach MSD = ⟨r²⟩ = 4Dt, dlatego typowe przesunięcie √⟨r²⟩ = 2√(Dt) rośnie jak √t, a MSD liniowo z t. Kolejne kroki są losowe i niezależne, więc tor wygląda nieregularnie; w różnych powiększeniach ma podobny charakter (samopodobieństwo w modelu idealnym).
+        </p>
+        <div class="estimate-task">
+         <h3>
+          Oszacuj D z wykresu
+         </h3>
+         <p>
+          Porównaj dwa punkty pomiarowe (t₁, MSD₁) i (t₂, MSD₂). Oblicz D ≈ (MSD₂ − MSD₁) / [4(t₂ − t₁)], a następnie sprawdź wynik.
+         </p>
+         <p id="estimateData">
+          Rozpocznij symulację, aby zebrać dane.
+         </p>
+         <label for="estimateAnswer">
+          Twoje oszacowanie D [μm²/s]
+         </label>
+         <input id="estimateAnswer" inputmode="decimal" min="0" placeholder="np. 0,20" step="any" type="number">
+         <button class="btn secondary" id="estimateShow" type="button">
+          Pokaż odpowiedź
+         </button>
+         <p aria-live="polite" id="estimateResult">
+         </p>
+         <p class="context-note">
+          Jean Perrin badał statystycznie ruch bardzo wielu drobin, co pomogło potwierdzić teorię atomową i oszacować liczbę Avogadra.
+         </p>
+        </div>
+       </div>
+      </div>
+      <aside class="panel controls-panel">
+       <div class="panel-top">
+        <div class="panel-title">
+         <span class="mini-icon">
+          ⚑
+         </span>
+         Warunki doświadczenia
+        </div>
+       </div>
+       <p class="controls-intro">
+        Przesuń suwaki i obserwuj, co zmienia się w symulacji. Zmiana parametrów rozpoczyna nowy pomiar.
+       </p>
+       <div class="control-field">
+        <div class="field-head">
+         <label for="temperature">
+          Temperatura wody
+         </label>
+         <output id="tempValue">
+          20°C
+         </output>
+        </div>
+        <input id="temperature" max="90" min="0" step="1" type="range" value="20">
+        <div class="range-limits">
+         <span>
+          0°C
+         </span>
+         <span>
+          90°C
+         </span>
+        </div>
+        <p>
+         Wyższa temperatura sprzyja szybszemu ruchowi cząstki.
+        </p>
+       </div>
+       <div class="control-field">
+        <div class="field-head">
+         <label for="viscosity">
+          Mnożnik lepkości wody
+         </label>
+         <output id="viscValue">
+          1,00 mPa·s (×1)
+         </output>
+        </div>
+        <input id="viscosity" max="100" min="0" step="1" type="range" value="0">
+        <p class="viscosity-note">
+         Lepkość wody zależy od temperatury. Suwak mnoży tę wartość od ×1 do ×100.
+        </p>
+        <div class="range-limits">
+         <span>
+          Mała
+         </span>
+         <span>
+          Duża
+         </span>
+        </div>
+        <p>
+         W bardziej lepkiej cieczy pyłek przemieszcza się wolniej.
+        </p>
+       </div>
+       <div class="control-field">
+        <div class="field-head">
+         <label for="radius">
+          Promień pyłku
+         </label>
+         <output id="radiusValue">
+          1,0 μm
+         </output>
+        </div>
+        <input id="radius" max="3" min="0.3" step="0.1" type="range" value="1">
+        <div class="range-limits">
+         <span>
+          0,3 μm
+         </span>
+         <span>
+          3 μm
+         </span>
+        </div>
+        <p>
+         Mniejszą cząstkę łatwiej wprawić w chaotyczny ruch.
+        </p>
+       </div>
+       <div class="control-field">
+        <div class="field-head">
+         <label for="speed">
+          Tempo symulacji
+         </label>
+         <output id="speedValue">
+          1×
+         </output>
+        </div>
+        <input id="speed" max="3" min="0.5" step="0.5" type="range" value="1">
+        <div class="range-limits">
+         <span>
+          0,5×
+         </span>
+         <span>
+          3×
+         </span>
+        </div>
+       </div>
+       <div class="insight" id="insight">
+        <span>
+         ✦ WSKAZÓWKA
+        </span>
+        <p id="insightText">
+         Zacznij od zwiększenia temperatury. Następnie sprawdź, co się stanie przy większej lepkości.
+        </p>
+       </div>
+       <div class="formula-detail">
+        <h3>
+         Wzór Stokesa–Einsteina
+        </h3>
+        <div class="math-line">
+         D = k
+         <sub>
+          B
+         </sub>
+         · T / (6π · η · r)
+        </div>
+        <p id="formulaSubstitution">
+        </p>
+        <p class="formula-result" id="formulaResult">
+        </p>
+        <small>
+         Wynik w m²/s; wartości suwaków przeliczane do jednostek SI.
+        </small>
+       </div>
+       <div class="comparison">
+        <h3>
+         Porównaj dwa pomiary
+        </h3>
+        <p>
+         Zapisz konfiguracje A i B, aby porównać obliczone D.
+        </p>
+        <div class="button-row">
+         <button class="btn secondary" id="saveA" type="button">
+          Zapisz pomiar A
+         </button>
+         <button class="btn secondary" id="saveB" type="button">
+          Zapisz pomiar B
+         </button>
+        </div>
+        <div class="comparison-overflow">
+         <table>
+          <caption class="sr-only">
+           Parametry pomiarów A i B
+          </caption>
+          <thead>
+           <tr>
+            <th scope="col">
+             Wielkość
+            </th>
+            <th scope="col">
+             A
+            </th>
+            <th scope="col">
+             B
+            </th>
+           </tr>
+          </thead>
+          <tbody id="compareRows">
+          </tbody>
+         </table>
+        </div>
+        <p aria-live="polite" id="compareConclusion">
+         Zapisz dwa pomiary, aby zobaczyć wniosek.
+        </p>
+       </div>
+      </aside>
+     </div>
+     <p class="model-disclaimer">
+      Uwaga: to edukacyjny model ruchu losowego, a nie wierna animacja pojedynczych zderzeń molekuł. Widoczne małe kropki są ilustracją cząsteczek cieczy. Wykres „Pomiar” to średnia z 120 niezależnych wirtualnych cząstek.
+     </p>
+    </div>
+   </section>
+   <section class="section theory-section container" id="jak-to-dziala">
+    <div class="section-heading">
+     <div>
+      <div class="eyebrow">
+       02 / ZROZUM ZJAWISKO
+      </div>
+      <h2>
+       Skąd bierze się ten ruch?
+      </h2>
+      <p>
+       Trzy najważniejsze informacje, które warto zapamiętać.
+      </p>
+     </div>
+    </div>
+    <div class="theory-grid">
+     <article class="theory-card">
+      <span class="card-index">
+       01
+      </span>
+      <div class="theory-symbol">
+       ↗ ↙
+      </div>
+      <h3>
+       Zderzenia z każdej strony
+      </h3>
+      <p>
+       Cząsteczki wody są w ciągłym ruchu. Uderzają w zanurzony pyłek z różnych kierunków. Ich działanie nie równoważy się idealnie w każdej chwili, dlatego pyłek zmienia kierunek.
+      </p>
+     </article>
+     <article class="theory-card">
+      <span class="card-index">
+       02
+      </span>
+      <div class="theory-symbol">
+       〰
+      </div>
+      <h3>
+       Ruch chaotyczny
+      </h3>
+      <p>
+       Nie da się łatwo przewidzieć kolejnego kierunku ruchu pojedynczej cząstki. Jej tor jest nieregularny — przypomina łamaną linię powstającą z wielu losowych kroków.
+      </p>
+     </article>
+     <article class="theory-card">
+      <span class="card-index">
+       03
+      </span>
+      <div class="theory-symbol">
+       ◉
+      </div>
+      <h3>
+       Temperatura ma znaczenie
+      </h3>
+      <p>
+       W prostym modelu, przy tej samej lepkości cieczy i rozmiarze pyłku, wzrost temperatury zwiększa tempo rozprzestrzeniania się cząstek. Lepkość i rozmiar działają odwrotnie.
+      </p>
+     </article>
+    </div>
+    <div class="history panel">
+     <div>
+      <span class="eyebrow">
+       KRÓTKA HISTORIA
+      </span>
+      <h3>
+       Od obserwacji do wyjaśnienia
+      </h3>
+      <p>
+       W
+       <strong>
+        1827 roku
+       </strong>
+       botanik Robert Brown obserwował pod mikroskopem drobiny pochodzące z pyłku roślinnego, które poruszały się mimo braku widocznego przepływu wody. Później rozwój teorii ruchów Browna pomógł potwierdzić cząsteczkową budowę materii.
+      </p>
+     </div>
+     <div class="history-years">
+      <div>
+       <b>
+        1827
+       </b>
+       <span>
+        Robert Brown obserwuje zjawisko
+       </span>
+      </div>
+      <div>
+       <b>
+        1905
+       </b>
+       <span>
+        Albert Einstein opisuje je matematycznie
+       </span>
+      </div>
+      <div>
+       <b>
+        1906
+       </b>
+       <span>
+        Marian Smoluchowski publikuje swoją teorię
+       </span>
+      </div>
+     </div>
+    </div>
+    <div class="everyday">
+     <span class="eyebrow">
+      ZAPAMIĘTAJ
+     </span>
+     <p>
+      Ruchy Browna dotyczą
+      <strong>
+       drobnych cząstek zawieszonych w cieczy lub gazie
+      </strong>. Nie są tym samym co ruch całej cieczy ani co zwykły przepływ wywołany mieszaniem.
+     </p>
+    </div>
+   </section>
+   <section class="section experiments-section" id="doswiadczenia">
+    <div class="container">
+     <div class="section-heading">
+      <div>
+       <div class="eyebrow">
+        03 / SPRAWDŹ SAMODZIELNIE
+       </div>
+       <h2>
+        Trzy mini-doświadczenia
+       </h2>
+       <p>
+        Wybierz scenariusz, a laboratorium automatycznie ustawi parametry.
+       </p>
+      </div>
+     </div>
+     <div class="experiments-grid">
+      <article class="experiment panel">
+       <div class="experiment-icon">
+        ☀
+       </div>
+       <h3>
+        Czy ciepło przyspiesza ruch?
+       </h3>
+       <p>
+        Porównaj ruch pyłku przy 10°C i 80°C. Zwróć uwagę na nachylenie wykresu.
+       </p>
+       <button class="btn secondary preset" data-preset="cold" type="button">
+        Ustaw 10°C ↗
+       </button>
+       <button class="btn secondary preset" data-preset="hot" type="button">
+        Ustaw 80°C ↗
+       </button>
+      </article>
+      <article class="experiment panel">
+       <div class="experiment-icon">
+        ≈
+       </div>
+       <h3>
+        Co robi gęsta ciecz?
+       </h3>
+       <p>
+        Zwiększ lepkość i zobacz, jak spada współczynnik dyfuzji.
+       </p>
+       <button class="btn secondary preset" data-preset="thick" type="button">
+        Ustaw lepką ciecz ↗
+       </button>
+      </article>
+      <article class="experiment panel">
+       <div class="experiment-icon">
+        ◌
+       </div>
+       <h3>
+        Czy rozmiar ma znaczenie?
+       </h3>
+       <p>
+        Przetestuj mały pyłek i porównaj jego ruch z większą cząstką.
+       </p>
+       <button class="btn secondary preset" data-preset="small" type="button">
+        Ustaw mały pyłek ↗
+       </button>
+      </article>
+     </div>
+     <div class="task-note">
+      Wyzwanie: zapisz pomiar A i B, porównaj współczynnik dyfuzji oraz wyjaśnij różnicę jednym zdaniem.
+     </div>
+    </div>
+   </section>
+   <section class="section quiz-section container" id="quiz">
+    <div class="section-heading">
+     <div>
+      <div class="eyebrow">
+       04 / SPRAWDŹ WIEDZĘ
+      </div>
+      <h2>
+       Miniquiz: pytania z fizyki
+      </h2>
+      <p>
+       Sprawdź, czy potrafisz wyjaśnić obserwowane zjawisko.
+      </p>
+     </div>
+    </div>
+    <div class="quiz-card panel">
+     <div class="quiz-header">
+      <span id="quizProgress">
+       PYTANIE 1
+      </span>
+      <span id="quizScore">
+       0 punktów
+      </span>
+     </div>
+     <div class="progressbar">
+      <span id="progressFill">
+      </span>
+     </div>
+     <div aria-live="polite" id="quizContent">
+     </div>
+     <button class="btn primary" disabled id="quizNext" type="button">
+      Sprawdź odpowiedź →
+     </button>
+    </div>
+   </section>
+  <section class="section sources-section container" id="zrodla">
+   <div class="section-heading">
+    <div>
+     <div class="eyebrow">
+      05 / CZYTAJ DALEJ
+     </div>
+     <h2>
+      Źródła
+     </h2>
+     <p>
+      Klasyczne prace i współczesne opracowanie zjawiska.
+     </p>
+    </div>
+   </div>
+   <ol class="source-list">
+    <li>
+     A. Einstein, „Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten kleinen Teilchen”,
+     <em>
+      Annalen der Physik
+     </em>
+     17, 549 (1905).
+    </li>
+    <li>
+     M. von Smoluchowski, „Zur kinetischen Theorie der Brownschen Molekularbewegung und der Suspensionen” (1906).
+    </li>
+    <li>
+     J. Perrin,
+     <em>
+      Les Atomes
+     </em>
+     (1913).
+    </li>
+    <li>
+     R. Brown,
+     <em>
+      A Brief Account of Microscopical Observations...
+     </em>
+     (1828).
+    </li>
+    <li>
+     P. Hänggi, F. Marchesoni, „100 years of Brownian motion”,
+     <em>
+      Chaos
+     </em>
+     (2005). Szczegóły bibliograficzne należy zweryfikować przed formalnym cytowaniem.
+    </li>
+   </ol>
+  </section>
+  </main>
+  <footer>
+   <div class="container footer-inner">
+    <div>
+     <div class="brand">
+      <span class="brand-mark">
+       ✳
+      </span>
+      MIKRO<span class="brand-accent">LAB</span>
+     </div>
+     <p>
+      Projekt edukacyjny z fizyki • Ruchy Browna
+     </p>
+    </div>
+    <a href="#start">
+     Wróć na górę ↑
+    </a>
+   </div>
+  </footer>
+ </body>
+</html>
