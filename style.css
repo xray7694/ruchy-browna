@@ -245,8 +245,9 @@ width:8px;
 }
 .art-label {
 position:absolute;
-  bottom:14px;
-  right:13px;
+  bottom:17%;
+  right:18%;
+  white-space:nowrap;
   font-size:12px;
   font-weight:800;
   letter-spacing:1px;
